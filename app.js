@@ -53,6 +53,7 @@
     { id: "shopping", label: "Shopping list", ico: "🛒", group: "Plan" },
     { id: "recipes", label: "Recipes", ico: "📖", group: "Cook" },
     { id: "sides", label: "Sides", ico: "🥗", group: "Cook" },
+    { id: "drinks", label: "Drinks", ico: "🍹", group: "Cook" },
     { id: "foods", label: "My foods", ico: "💚", group: "Cook" },
     { id: "health", label: "Heart health", ico: "❤️", group: "Learn" },
     { id: "sync", label: "Sync", ico: "⟳", group: "More" },
@@ -504,7 +505,7 @@
       return true;
     });
     var shown = list.filter(function (r) { return !blockReason(r); }), hidden = list.length - shown.length;
-    var tagChips = [["", "All"], ["likes", "💚 My foods"], ["fav", "★ Favorites"], ["bp", "BP-friendly"], ["fish", "Fish"], ["plant", "Plant-based"], ["fiber", "High fiber"], ["prep", "Sabbath prep-ahead"]];
+    var tagChips = [["", "All"], ["likes", "💚 My foods"], ["fav", "★ Favorites"], ["bp", "BP-friendly"], ["fish", "Fish"], ["plant", "Plant-based"], ["fiber", "High fiber"], ["drink", "🍹 Drinks"], ["prep", "Sabbath prep-ahead"]];
     return '<div class="page-head"><p class="kicker">' + RECIPES.length + ' recipes · Jamaican only</p><h1>Recipe library</h1><p class="lead">Jamaican dishes only. Every recipe is pork-free, with a tip for cutting the salt. Tap one to see ingredients you can check off as you cook.</p></div>' +
       '<div class="card no-print"><div class="form-grid"><div class="field"><span>Search</span><input type="search" id="recipeSearch" value="' + esc(ui.q) + '" placeholder="Try callaloo, snapper, breadfruit…"></div>' +
       '<div class="field"><span>Meal</span><select data-ui="meal"><option value="">Any meal</option>' + ["b", "l", "d", "side", "s"].map(function (k) { return '<option value="' + k + '"' + (ui.meal === k ? " selected" : "") + ">" + esc(k === "side" ? "Sides" : MEAL_LABEL[k]) + "</option>"; }).join("") + "</select></div></div>" +
@@ -705,6 +706,12 @@
     if (c.menu) upsert("savedMenus", c.menu);
     save();
   }
+  function viewDrinks() {
+    var all = RECIPES.filter(function (r) { return r.tags.indexOf("drink") >= 0; });
+    var shown = all.filter(function (r) { return !blockReason(r); }), hidden = all.length - shown.length;
+    return '<div class="page-head"><p class="kicker">' + all.length + ' Jamaican drinks</p><h1>🍹 Drinks</h1><p class="lead">Jamaican juices and drinks, most with a less-sugar option. Tap one for the recipe. To add a drink to a menu, pick it as a snack (⇄ swap, or the Snack choice in a saved menu) — it then goes on the shopping list.</p></div>' +
+      recipeGrid(shown, hidden) + disclaimer();
+  }
   function viewSides() {
     var all = RECIPES.filter(function (r) { return r.m.indexOf("side") >= 0; });
     var shown = all.filter(function (r) { return !blockReason(r); }), hidden = all.length - shown.length;
@@ -899,7 +906,7 @@
   function disclaimer() { return '<p class="disclaimer">For information and meal ideas only, not medical advice. Ask your doctor or a dietitian about the right sodium goal for you, especially if you take blood pressure medicine. Facts are linked to their sources (AHA, FDA, USDA).</p>'; }
 
   /* ---------- render ---------- */
-  var VIEWS = { sides: viewSides, all: viewAll, saved: viewSaved, menu: viewMenu, week: viewWeek, print: viewPrint, recipes: viewRecipes, recipe: null, shopping: viewShopping, foods: viewFoods, health: viewHealth, about: viewAbout, sync: viewSync };
+  var VIEWS = { drinks: viewDrinks, sides: viewSides, all: viewAll, saved: viewSaved, menu: viewMenu, week: viewWeek, print: viewPrint, recipes: viewRecipes, recipe: null, shopping: viewShopping, foods: viewFoods, health: viewHealth, about: viewAbout, sync: viewSync };
   var lastRoute = "";
   function routeParts() { return (location.hash || "").replace(/^#\/?/, "").split("/"); }
   function route() { var r = routeParts()[0]; return VIEWS.hasOwnProperty(r) ? r : "menu"; }
