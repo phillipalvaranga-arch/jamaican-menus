@@ -15,13 +15,21 @@
 </script>
 </head>
 <body>
+<div class="stickyhead">
 <header class="topbar">
   <button id="menuBtn" class="icon-btn only-mobile" aria-label="Open menu">&#9776;</button>
   <a href="#/menu" class="brand"><img src="icons/icon-192.png" alt="" width="34" height="34"><span>Jamaican Menus</span></a>
+  <div class="gsearch" role="search">
+    <span class="gs-ico" aria-hidden="true">&#128269;</span>
+    <input id="gSearch" type="search" placeholder="Search recipes, ingredients, drinks…" aria-label="Search all recipes" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="gResults" aria-autocomplete="list">
+    <button id="gClear" class="gs-clear" type="button" aria-label="Clear search" hidden>&#10005;</button>
+    <div id="gResults" class="gs-results" role="listbox" hidden></div>
+  </div>
   <span id="syncBadge" class="sync-badge" hidden></span>
   <button id="themeBtn" class="icon-btn" aria-label="Switch light or dark mode">&#9790;</button>
 </header>
 <div class="flagline" aria-hidden="true"></div>
+</div>
 <div class="layout">
   <nav id="rail" class="rail" aria-label="Main"></nav>
   <div id="railBackdrop" class="rail-backdrop"></div>

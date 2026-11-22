@@ -457,9 +457,9 @@
   ];
   function isSoup(r) { return /soup|fish tea/i.test(r.n); }
   function allFiltered() {
-    var q = ui.allQ.trim().toLowerCase();
+    var q = ui.allQ.trim().toLowerCase(), qset = {}; if (q) searchRecipes(q).forEach(function (x) { qset[x.r.id] = 1; });
     return RECIPES.filter(function (r) {
-      if (q && recipeText(r).indexOf(q) < 0 && r.n.toLowerCase().indexOf(q) < 0 && cuLabel(r).toLowerCase().indexOf(q) < 0) return false;
+      if (q && !qset[r.id]) return false;
       return true;
     });
   }
@@ -496,12 +496,13 @@
       '<div id="allList" class="mt">' + allListHtml() + "</div>" + disclaimer();
   }
   function viewRecipes() {
+    var qset = {}; if (ui.q) searchRecipes(ui.q).forEach(function (x) { qset[x.r.id] = 1; });
     var list = RECIPES.filter(function (r) {
       if (ui.meal && r.m.indexOf(ui.meal) < 0) return false;
       if (ui.tag === "fav" && !isFav(r.id)) return false;
       if (ui.tag === "likes" && !likeHits(r).length) return false;
       if (ui.tag && ui.tag !== "fav" && ui.tag !== "likes" && r.tags.indexOf(ui.tag) < 0) return false;
-      if (ui.q && recipeText(r).indexOf(ui.q.toLowerCase()) < 0) return false;
+      if (ui.q && !qset[r.id]) return false;
       return true;
     });
     var shown = list.filter(function (r) { return !blockReason(r); }), hidden = list.length - shown.length;
@@ -1124,8 +1125,89 @@
     var setup = document.getElementById("syncSetupCard"); if (setup) setup.querySelector("h2").textContent = connected ? "Use a different token" : "Connect this device";
   }
 
+  /* ---------- unified search (header bar on every page; also used by Recipes and All menus) ---------- */
+  var ALIAS = { saltfish: "salt fish salted cod codfish", ackee: "akee", beetroot: "beet beets", callaloo: "calaloo", "scotch bonnet": "pepper hot pepper", pimento: "allspice", "green banana": "green bananas", escovitch: "escoveitch", festival: "festivals", "rice and peas": "rice & peas" };
+  function normTxt(x) { return String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function recipeCats(r) {
+    var c = r.m.map(function (m) { return m === "side" ? "Side" : MEAL_LABEL[m]; }).filter(Boolean);
+    if (r.tags.indexOf("drink") >= 0) c = c.filter(function (x) { return x !== "Snack"; }).concat(["Drink"]);
+    if (isSoup(r)) c.push("Soup");
+    return c;
+  }
+  var SIDX = null;
+  function searchIndex() {
+    if (SIDX) return SIDX;
+    SIDX = RECIPES.map(function (r) {
+      var name = normTxt(r.n), ings = r.ing.map(function (i) { return normTxt(i.split("|")[2]); }).join(" | ");
+      var cats = recipeCats(r), catTxt = normTxt(cats.join(" ") + " " + cats.map(function (c) { return c + "s"; }).join(" ") + " " + cuLabel(r) + " jamaican " + r.tags.map(function (t) { return D.TAGS[t] || t; }).join(" "));
+      var extra = Object.keys(ALIAS).filter(function (k) { return (name + " " + ings).indexOf(k) >= 0; }).map(function (k) { return ALIAS[k]; }).join(" ");
+      return { r: r, name: name + " " + normTxt(extra), ings: ings, cats: catTxt, catList: cats };
+    });
+    return SIDX;
+  }
+  function searchRecipes(q) {
+    var toks = normTxt(q).split(" ").filter(Boolean); if (!toks.length) return [];
+    var out = [];
+    searchIndex().forEach(function (x) {
+      var score = 0, hitIng = "";
+      var ok = toks.every(function (t) {
+        var vs = [t]; if (t.length > 3 && /s$/.test(t)) vs.push(t.replace(/e?s$/, ""));
+        return vs.some(function (v) {
+          if (new RegExp("(^| )" + reEsc(v)).test(x.name)) { score += 10; return true; }
+          if (x.name.indexOf(v) >= 0) { score += 6; return true; }
+          if (new RegExp("(^| )" + reEsc(v)).test(x.cats)) { score += 4; return true; }
+          var i = x.ings.indexOf(v); if (i >= 0) { score += 2; if (!hitIng) { var seg = x.ings.split(" | ").filter(function (sg) { return sg.indexOf(v) >= 0; })[0]; hitIng = seg || ""; } return true; }
+          return false;
+        });
+      });
+      if (ok) out.push({ r: x.r, score: score - (blockReason(x.r) ? 100 : 0), ing: hitIng, cats: x.catList });
+    });
+    out.sort(function (a, b) { return b.score - a.score || a.r.n.localeCompare(b.r.n); });
+    return out;
+  }
+  function hl(text, q) {
+    var h = esc(text), toks = normTxt(q).split(" ").filter(function (t) { return t.length > 1; });
+    toks.forEach(function (t) { h = h.replace(new RegExp("(" + reEsc(t) + ")", "ig"), "<mark>$1</mark>"); });
+    return h;
+  }
+  var gs = { el: null, box: null, clr: null, sel: -1, list: [] };
+  function gsRender() {
+    var q = gs.el.value, box = gs.box;
+    gs.clr.hidden = !q;
+    if (!q.trim()) { box.hidden = true; box.innerHTML = ""; gs.el.setAttribute("aria-expanded", "false"); return; }
+    var res = searchRecipes(q); gs.list = res.slice(0, 25); gs.sel = -1;
+    var head = '<div class="gs-head">' + (res.length ? res.length + " match" + (res.length > 1 ? "es" : "") : "Search") + "</div>";
+    if (!res.length) box.innerHTML = head + '<div class="gs-none" id="gsNone">No matches for “' + esc(q.trim()) + '”. Try another word, like callaloo, snapper, ginger or juice.</div>';
+    else box.innerHTML = head + gs.list.map(function (x, i) {
+      var br = blockReason(x.r);
+      return '<a class="gs-item' + (br ? " blocked" : "") + '" role="option" id="gs-' + i + '" href="#/recipe/' + x.r.id + '" data-gs="' + i + '"><span class="e">' + x.r.e + '</span><span class="t"><b>' + hl(x.r.n, q) + "</b><small>" + esc(x.cats.join(" · ")) + (x.r.lab ? " · " + esc(x.r.lab) : "") + " · " + x.r.t + " min</small>" +
+        (x.ing ? "<small>Has " + hl(x.ing, q) + "</small>" : "") + (br ? '<small style="color:var(--bad)">⚠ ' + esc(br) + "</small>" : "") + "</span></a>";
+    }).join("") + (res.length > gs.list.length ? '<a class="gs-more" href="#/recipes" data-gsall="1">See all ' + res.length + " in Recipes →</a>" : "");
+    box.hidden = false; gs.el.setAttribute("aria-expanded", "true");
+  }
+  function gsClose(clear) { if (clear) { gs.el.value = ""; } gsRender(); if (!clear) { gs.box.hidden = true; gs.el.setAttribute("aria-expanded", "false"); } }
+  function gsInit() {
+    gs.el = document.getElementById("gSearch"); gs.box = document.getElementById("gResults"); gs.clr = document.getElementById("gClear");
+    if (!gs.el) return;
+    gs.el.addEventListener("input", gsRender);
+    gs.el.addEventListener("focus", function () { if (gs.el.value.trim()) gsRender(); });
+    gs.clr.addEventListener("click", function () { gs.el.value = ""; gsRender(); gs.el.focus(); });
+    gs.el.addEventListener("keydown", function (e) {
+      var items = gs.box.querySelectorAll(".gs-item");
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { if (!items.length) return; e.preventDefault(); gs.sel = (gs.sel + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length; items.forEach(function (a, i) { a.classList.toggle("sel", i === gs.sel); }); items[gs.sel].scrollIntoView({ block: "nearest" }); gs.el.setAttribute("aria-activedescendant", items[gs.sel].id); }
+      else if (e.key === "Enter") { e.preventDefault(); var it = items[gs.sel >= 0 ? gs.sel : 0]; if (it) { location.hash = it.getAttribute("href"); gsClose(true); gs.el.blur(); } }
+      else if (e.key === "Escape") { if (gs.el.value) { gs.el.value = ""; gsRender(); } else gs.el.blur(); }
+    });
+    gs.box.addEventListener("click", function (e) {
+      var all = e.target.closest("[data-gsall]"); if (all) { ui.q = gs.el.value; ui.tag = ""; ui.meal = ""; gsClose(true); if (location.hash === "#/recipes") render(); return; }
+      var a = e.target.closest(".gs-item"); if (a) { gsClose(true); gs.el.blur(); }
+    });
+    document.addEventListener("click", function (e) { if (!e.target.closest(".gsearch")) { gs.box.hidden = true; gs.el.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "/" && document.activeElement && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); gs.el.focus(); } });
+  }
+
   /* ---------- boot ---------- */
-  seed(); migrate(); applyTheme();
+  seed(); migrate(); applyTheme(); gsInit();
   var fixedCount = fixRemoved(); if (fixedCount) { save(); setTimeout(function () { toast("Updated " + fixedCount + " meal" + (fixedCount > 1 ? "s" : "") + " to Jamaican dishes"); }, 600); }
   document.getElementById("themeBtn").addEventListener("click", function () { setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); });
   document.getElementById("menuBtn").addEventListener("click", function () { if (document.getElementById("rail").classList.contains("open")) closeMenu(); else openMenu(); });
