@@ -1,4 +1,4 @@
-# Jamaican Menus
+# Jamaican Menu
 
 Healthy, heart-friendly Jamaican menu planner (installable web app). Daily and weekly menus, 61 pork-free recipes, shopping list, favorites, "My foods" and "Never eat" lists, a Biblically clean filter, Sabbath prep-ahead option and optional private-Gist sync.
 

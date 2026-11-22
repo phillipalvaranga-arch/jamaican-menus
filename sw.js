@@ -1,4 +1,4 @@
-const C = 'jmenus-v20';
+const C = 'jmenus-v21';
 const F = [
   './',
   'index.html',

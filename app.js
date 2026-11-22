@@ -1,4 +1,4 @@
-/* Jamaican Menus — healthy Jamaican menu planner.
+/* Jamaican Menu — healthy Jamaican menu planner.
    All data stays in this browser's localStorage unless the owner turns on Sync (private Gist, his own token).
    No pork, pork products, tripe or cow foot appear in any recipe. Informational only — not medical advice. */
 (function () {
@@ -590,7 +590,7 @@
   }
   function itemLine(it) { return (it.hasQ ? fmtQty(it.q) + (it.u ? " " + unitFor(it.u, it.q) : "") + " " : "") + it.item; }
   function shoppingText() {
-    var sx = shopSource(), items = shoppingItems(sx), ws = sx.key, out = ["Jamaican Menus — shopping list (" + sx.title + ", " + S("servings") + " servings)"];
+    var sx = shopSource(), items = shoppingItems(sx), ws = sx.key, out = ["Jamaican Menu — shopping list (" + sx.title + ", " + S("servings") + " servings)"];
     Object.keys(D.SECTIONS).forEach(function (sec) {
       var g = items.filter(function (x) { return x.sec === sec && !getFlag("shopChecks", ws, x.key); });
       if (!g.length) return;
@@ -893,12 +893,12 @@
       '<div class="card"><h2>🥗 How the recipes cut salt</h2><ul><li>No bouillon cubes, soup-mix packets or bottled jerk sauce — fresh thyme, scallion, garlic, ginger, pimento and Scotch bonnet carry the flavor.</li><li>No-salt-added canned beans and tomatoes.</li><li>Steaming, baking and air-frying instead of deep-frying.</li><li>No pig tail or salt beef in red pea soup or stew peas.</li><li>Every recipe has its own sodium tip and a BP-friendly tag when it fits.</li></ul></div>' + disclaimer();
   }
   function viewAbout() {
-    return '<div class="page-head"><h1>About Jamaican Menus</h1></div><div class="card"><p>Healthy Jamaican menus built around the foods you love — callaloo, saltfish, snapper, parrot fish, sprat, okra, cabbage, collard greens, ackee and breadfruit. Jamaican dishes only.</p><ul><li>No recipe uses pork, pork products, tripe or cow foot.</li><li>' + RECIPES.length + " recipes, all Jamaican. A few are labeled: Jamaican-Chinese style (" + RECIPES.filter(function (r) { return r.lab === "Jamaican-Chinese style"; }).map(function (r) { return r.n.replace(/\s*\(.*?\)/g, ""); }).join(", ") + "), Jamaican-style sides, and Tart Cherry Glazed Chicken, kept because you asked for it.</li>" + '<li>Saved and planned menus are included in Sync and in the backup file.</li><li>Your lists and menus are saved only on this device unless you turn on <a href="#/sync">Sync</a>, which keeps a private copy in your own GitHub account.</li><li>Works offline once it has loaded.</li></ul></div>' +
+    return '<div class="page-head"><h1>About Jamaican Menu</h1></div><div class="card"><p>Healthy Jamaican menus built around the foods you love — callaloo, saltfish, snapper, parrot fish, sprat, okra, cabbage, collard greens, ackee and breadfruit. Jamaican dishes only.</p><ul><li>No recipe uses pork, pork products, tripe or cow foot.</li><li>' + RECIPES.length + " recipes, all Jamaican. A few are labeled: Jamaican-Chinese style (" + RECIPES.filter(function (r) { return r.lab === "Jamaican-Chinese style"; }).map(function (r) { return r.n.replace(/\s*\(.*?\)/g, ""); }).join(", ") + "), Jamaican-style sides, and Tart Cherry Glazed Chicken, kept because you asked for it.</li>" + '<li>Saved and planned menus are included in Sync and in the backup file.</li><li>Your lists and menus are saved only on this device unless you turn on <a href="#/sync">Sync</a>, which keeps a private copy in your own GitHub account.</li><li>Works offline once it has loaded.</li></ul></div>' +
       '<div class="card"><h2>Backup</h2><div class="row"><button class="btn" data-act="export">⬇ Export backup</button><label class="btn">⬆ Import backup<input type="file" id="importFile" accept="application/json" hidden></label></div></div>' + disclaimer();
   }
   function viewSync() {
     var connected = !!MenuSync.getToken();
-    return '<div class="page-head"><p class="kicker">PC · tablet · phone</p><h1>Sync</h1><p class="lead">Keep your menus, favorites, food lists and checked items the same on every device. Your data is saved in a private Gist ("Jamaican Menus Sync") in your own GitHub account.</p></div>' +
+    return '<div class="page-head"><p class="kicker">PC · tablet · phone</p><h1>Sync</h1><p class="lead">Keep your menus, favorites, food lists and checked items the same on every device. Your data is saved in a private Gist ("Jamaican Menu Sync") in your own GitHub account.</p></div>' +
       '<div class="card"><h2>Status</h2><p id="syncStatusLine" class="muted"></p><p id="syncLastLine" class="help"></p><p id="syncTokenMask" class="help"></p><div id="syncConnectedActions" class="row"' + (connected ? "" : " hidden") + '><button class="btn primary" data-act="syncNow">⟳ Sync now</button><button class="btn danger" data-act="disconnect">Disconnect this device</button></div></div>' +
       '<div class="card" id="syncSetupCard"><h2>' + (connected ? "Use a different token" : "Connect this device") + '</h2><ol><li>Use the same GitHub sync key you use in Business SuccessHQ or Credit Care, or ' + src("create a new one", "https://github.com/settings/tokens/new?scopes=gist&description=Jamaican%20Menus%20Sync") + ' with only the <b>gist</b> box checked.</li><li>Paste it below and tap <b>Connect</b>.</li><li>Do the same on your PC, tablet and phone.</li></ol>' +
       '<div class="field"><span>GitHub access token</span><input id="syncTokenInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your token here"></div><p id="syncConnectError" class="small" style="color:var(--bad)"></p><button class="btn primary" data-act="connect">Connect</button>' +
@@ -927,7 +927,7 @@
     if (r === "sync") renderSyncStatus();
     renderSyncBadge();
     var title = r === "recipe" ? ((recipeById(routeParts()[1]) || {}).n || "Recipe") : r === "saved" && routeParts()[1] ? ((find("savedMenus", routeParts()[1]) || {}).name || "Saved menu") : ((NAV.filter(function (n) { return n.id === r; })[0] || {}).label || "Print");
-    document.title = title + " · Jamaican Menus";
+    document.title = title + " · Jamaican Menu";
   }
   function rerender() { var y = window.scrollY; render(); window.scrollTo(0, y); }
   function openMenu() { document.getElementById("rail").classList.add("open"); document.getElementById("railBackdrop").classList.add("open"); }
@@ -1014,7 +1014,7 @@
     if (t.dataset.act2 === "hideChecked") { ui.hideChecked = t.checked; rerender(); return; }
     if (t.id === "importFile" && t.files && t.files[0]) {
       var reader = new FileReader();
-      reader.onload = function () { try { var d = MenuSync.parsePayload(reader.result); if (!d) throw new Error(); var m = MenuSync.mergeStates(state, d); applyMerged(m); save(); toast("Backup merged"); rerender(); } catch (err) { toast("That file isn't a Jamaican Menus backup."); } };
+      reader.onload = function () { try { var d = MenuSync.parsePayload(reader.result); if (!d) throw new Error(); var m = MenuSync.mergeStates(state, d); applyMerged(m); save(); toast("Backup merged"); rerender(); } catch (err) { toast("That file isn't a Jamaican Menu backup."); } };
       reader.readAsText(t.files[0]);
     }
   }

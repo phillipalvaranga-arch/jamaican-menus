@@ -1,4 +1,4 @@
-/* Jamaican Menus — private Gist sync.
+/* Jamaican Menu — private Gist sync.
    Same approach as Business SuccessHQ: per-item merge with tombstones.
    The access token is never logged, never exported, and is sent only to api.github.com. */
 (function (root) {

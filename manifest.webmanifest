@@ -1,6 +1,6 @@
 {
-  "name": "Jamaican Menus",
-  "short_name": "Jamaican Menus",
+  "name": "Jamaican Menu",
+  "short_name": "Jamaican Menu",
   "description": "Healthy, heart-friendly Jamaican menus, recipes and shopping lists. No pork.",
   "start_url": "./#/menu",
   "scope": "./",

@@ -1,4 +1,4 @@
-/* Jamaican Menus — recipe library.
+/* Jamaican Menu — recipe library.
    Ingredient format: "amount|unit|item|section". Sections: pro produce, sea seafood, mea meat & poultry,
    dai dairy & eggs, gra grains & starches, can canned & dry goods, spi spices & seasonings, oth other.
    Jamaican dishes only (plus Jamaican-Chinese style and one requested dish, labeled). No recipe contains pork, pork products, tripe or cow foot. Shellfish recipes carry the "shell" tag. */
