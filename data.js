@@ -321,6 +321,10 @@
     tip:"Use whole-wheat pasta cooked in unsalted water, and half light mayonnaise, half yogurt. Lots of vegetables stretch the dressing.",
     ing:["8|oz|whole-wheat elbow macaroni|gra","1||carrot, diced|pro","1/2||sweet pepper, diced|pro","1/2|cup|frozen green peas|pro","2||scallion stalks, chopped|pro","3|tbsp|light mayonnaise|can","3|tbsp|plain low-fat yogurt|dai","1|tsp|mustard|can","1|tbsp|vinegar or lime juice|can","1/4|tsp|black pepper|spi"],
     st:["Boil the macaroni in unsalted water until tender, adding the carrot and peas for the last 3 minutes. Drain and rinse in cold water.","Mix the mayonnaise, yogurt, mustard, vinegar and black pepper.","Toss with the macaroni, vegetables, sweet pepper and scallion.","Chill 30 minutes before serving. Keeps 2 days in the fridge."] },
+  { id:"mashed-potatoes", n:"Jamaican-Style Mashed Potatoes (Garlic, Scallion and Thyme)", c:"jm", lab:"Jamaican-style", m:["side"], e:"🥔", t:30, sv:4, tags:["bp"], na:"low",
+    tip:"Boil the potatoes in unsalted water and let garlic, scallion, thyme, black pepper and a little butter bring the flavor. If you want salt, add only a small pinch at the end and taste first. Light coconut milk or low-fat milk keeps it creamy with less fat.",
+    ing:["2|lb|potatoes (Yukon Gold or russet), peeled and cut in chunks|pro","4||garlic cloves, peeled|pro","2||scallion stalks, finely chopped|pro","2|sprigs|fresh thyme (leaves only)|pro","2|tbsp|unsalted butter (or olive oil)|dai","1/2|cup|light coconut milk or low-fat milk, warmed|can","1/4|tsp|black pepper|spi","1/8|tsp|Scotch bonnet pepper, very finely minced (optional)|pro"],
+    st:["Put the potatoes and whole garlic cloves in a pot, cover with cold unsalted water, and bring to a boil.","Simmer 15–18 minutes until a fork slides into the potatoes easily. Drain well and let them steam-dry in the pot for 1 minute.","While they cook, warm the butter in a small pan over low heat with the scallion, thyme leaves and Scotch bonnet (if using) for 1–2 minutes, until fragrant. Don't let it brown.","Mash the potatoes and garlic with a potato masher until smooth. Stir in the warm coconut milk or milk a little at a time until creamy.","Fold in the scallion-thyme butter and black pepper. Taste — add a small pinch of salt only if you really need it.","Serve hot with brown stew, curry, jerk or escovitch dishes. PLANT-BASED: use olive oil instead of butter and coconut milk."] },
   { id:"steamed-pumpkin", n:"Steamed Jamaican Pumpkin", c:"jm", m:["side"], e:"🎃", t:25, sv:4, tags:["bp","plant","prep"], na:"low",
     tip:"Pumpkin is naturally sweet — thyme, garlic, a little butter or oil and black pepper are all it needs. No salt.",
     ing:["2|lb|Jamaican pumpkin (calabaza), peeled and cubed|pro","2||garlic cloves, minced|pro","1|sprig|fresh thyme|pro","1||scallion stalk, chopped|pro","1|tsp|unsalted butter or olive oil|can","1/4|tsp|black pepper|spi"],
@@ -334,20 +338,20 @@
     "callaloo-saltfish": ["boiled-food","roasted-breadfruit","fried-dumplings","baked-ripe-plantain"],
     "okra-saltfish": ["boiled-food","roasted-breadfruit","white-rice"],
     "cabbage-saltfish": ["boiled-food","roasted-breadfruit","fried-dumplings"],
-    "escovitch-snapper": ["*bammy","*baked-festival","jm-coleslaw","cucumber-salad"],
+    "escovitch-snapper": ["*bammy","*baked-festival","jm-coleslaw","mashed-potatoes"],
     "steamed-snapper": ["bammy","white-rice","steamed-veg"],
-    "brown-stew-parrot": ["rice-and-peas","white-rice","steamed-cabbage","baked-ripe-plantain"],
+    "brown-stew-parrot": ["rice-and-peas","mashed-potatoes","steamed-cabbage","baked-ripe-plantain"],
     "steamed-parrot": ["bammy","white-rice","steamed-veg"],
     "oven-sprat": ["bammy","baked-festival","cucumber-salad"],
     "steamed-sprat": ["boiled-food","bammy","white-rice"],
     "fish-run-down": ["boiled-food","roasted-breadfruit","fried-dumplings"],
     "jerk-fish": ["baked-festival","bammy","jm-coleslaw","sauteed-cabbage"],
     "roast-fish": ["roasted-breadfruit","steamed-okra","bammy","garden-salad"],
-    "curry-chicken": ["*white-rice","rice-and-peas","steamed-cabbage","baked-ripe-plantain"],
-    "brown-stew-chicken": ["rice-and-peas","white-rice","macaroni-salad","baked-ripe-plantain"],
+    "curry-chicken": ["*white-rice","rice-and-peas","mashed-potatoes","steamed-cabbage"],
+    "brown-stew-chicken": ["rice-and-peas","mashed-potatoes","macaroni-salad","baked-ripe-plantain"],
     "baked-chicken-jm": ["rice-and-peas","potato-salad","steamed-pumpkin","steamed-veg"],
     "roast-chicken": ["potato-salad","rice-and-peas","macaroni-pie","garden-salad"],
-    "jerk-chicken": ["*baked-festival","rice-and-peas","jm-coleslaw","roasted-breadfruit"],
+    "jerk-chicken": ["*baked-festival","rice-and-peas","jm-coleslaw","mashed-potatoes"],
     "stew-peas": ["white-rice","steamed-pumpkin","steamed-cabbage"],
     "stew-peas-chicken": ["white-rice","steamed-cabbage","cucumber-salad"],
     "ital-stew": ["white-rice","roasted-breadfruit","cucumber-salad"],
@@ -358,10 +362,10 @@
     "pepper-shrimp": ["cucumber-salad","garden-salad"],
     "chicken-veg-stirfry": ["cucumber-salad","garden-salad"],
     "sweet-sour-chicken": ["cucumber-salad","steamed-cabbage"],
-    "cherry-chicken": ["white-rice","roasted-sweet-potato","steamed-callaloo"]
+    "cherry-chicken": ["white-rice","mashed-potatoes","steamed-callaloo"]
   };
   /* Starchy sides (so a dinner gets one starch and one vegetable when it can). */
-  var STARCH = ["rice-and-peas","white-rice","boiled-food","roasted-breadfruit","breadfruit-oven-chips","baked-festival","bammy","fried-dumplings","macaroni-pie","macaroni-salad","potato-salad","roasted-sweet-potato","boiled-yam","baked-ripe-plantain","steamed-pumpkin"];
+  var STARCH = ["mashed-potatoes","rice-and-peas","white-rice","boiled-food","roasted-breadfruit","breadfruit-oven-chips","baked-festival","bammy","fried-dumplings","macaroni-pie","macaroni-salad","potato-salad","roasted-sweet-potato","boiled-yam","baked-ripe-plantain","steamed-pumpkin"];
 
   /* Recipes removed when the app became Jamaican-only (Nov 2026): old name and Jamaican replacements, in order of preference. */
   var REMOVED = {
