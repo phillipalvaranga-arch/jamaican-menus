@@ -15,6 +15,10 @@
 </script>
 </head>
 <body>
+<div id="updateBanner" class="update-banner no-print" hidden>
+  <span>Update available</span>
+  <button type="button" id="updateReload" class="btn small">Reload</button>
+</div>
 <div class="stickyhead">
 <header class="topbar">
   <button id="menuBtn" class="icon-btn only-mobile" aria-label="Open menu">&#9776;</button>
@@ -38,11 +42,39 @@
 <nav id="tabbar" class="tabbar only-mobile" aria-label="Quick"></nav>
 <div id="modal" class="modal" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<footer class="appfoot no-print">Jamaican Menu · <span id="appVer">jmenus-v23</span></footer>
 <script src="data.js"></script>
 <script src="sync.js"></script>
 <script src="app.js"></script>
 <script>
-if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js"); }); }
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").then(function (reg) {
+      var banner = document.getElementById("updateBanner");
+      var reloadBtn = document.getElementById("updateReload");
+      function showUpdate() { if (banner) banner.hidden = false; }
+      if (reg.waiting && navigator.serviceWorker.controller) showUpdate();
+      reg.addEventListener("updatefound", function () {
+        var nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener("statechange", function () {
+          if (nw.state === "installed" && navigator.serviceWorker.controller) showUpdate();
+        });
+      });
+      if (reloadBtn) reloadBtn.addEventListener("click", function () {
+        if (reg.waiting) reg.waiting.postMessage({ type: "SKIP_WAITING" });
+        else location.reload();
+      });
+      setInterval(function () { reg.update(); }, 60 * 60 * 1000);
+    });
+    var refreshing = false, hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController || refreshing) return;
+      refreshing = true;
+      location.reload();
+    });
+  });
+}
 </script>
 </body>
 </html>
