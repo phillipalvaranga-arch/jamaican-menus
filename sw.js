@@ -1,4 +1,4 @@
-const C = 'jmenus-v22';
+const C = 'jmenus-v23';
 const F = [
   './',
   'index.html',
@@ -17,7 +17,10 @@ const F = [
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(C).then((c) => c.addAll(F)));
-  self.skipWaiting();
+});
+
+self.addEventListener('message', (e) => {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('activate', (e) => {

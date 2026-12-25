@@ -229,8 +229,11 @@ table.ref th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-
   .rhead .big{width:64px;height:64px;flex-basis:64px;font-size:2.4rem}
   .week{grid-template-columns:1fr}
 }
+.update-banner{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px;background:var(--gold);color:#111;font-weight:700}
+.update-banner[hidden]{display:none}
+.appfoot{padding:18px 26px 96px;color:var(--muted);font-size:.82rem;text-align:center}
 @media print{
-  .topbar,.flagline,.rail,.tabbar,.toast,.no-print{display:none!important}
+  .topbar,.flagline,.rail,.tabbar,.toast,.no-print,.update-banner,.appfoot{display:none!important}
   .print-only{display:block}
   body{background:#fff;color:#000}
   .view{padding:0;max-width:none}
